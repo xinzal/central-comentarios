@@ -31,5 +31,14 @@ export default async function handler(req,res){
  }
 
  return json(res,404,{error:'Não encontrado'});
- }catch(e){return json(res,502,{error:'Falha na integração. Confira as permissões, credenciais e limites da API.'});}
+}catch(e){
+  const message = String(e.message || 'Erro desconhecido')
+    .replace(/AIza[A-Za-z0-9_-]+/g, '[OCULTO]');
+
+  console.error('Erro na integração:', message);
+
+  return json(res,502,{
+    error: 'Erro na API: ' + message
+  });
+}
 }
