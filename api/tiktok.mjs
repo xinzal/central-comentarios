@@ -30,6 +30,32 @@ try{if(req.method==='GET'){
  if(b.action==='connect'){const m=await metadata();let client=read(req,'tt_client')?.client;if(!client){const d=await request(m.registration_endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({client_name:'Central de Comentarios',redirect_uris:[CALLBACK],token_endpoint_auth_method:'none',grant_types:['authorization_code','refresh_token'],response_types:['code']})});client=d.client_id;if(typeof client!=='string')throw Error('Registro sem client_id.');cookies(res,cookie('tt_client',{client},31536000))}const verifier=rand(),state=rand();cookies(res,cookie('tt_flow',{client,verifier,state},600));const u=new URL(m.authorization_endpoint);u.search=new URLSearchParams({response_type:'code',resource:BASE,client_id:client,redirect_uri:CALLBACK,code_challenge:hash(verifier).toString('base64url'),code_challenge_method:'S256',state,scope:SCOPES});return json(res,200,{url:u.href})}
  if(b.action==='disconnect'){const r=read(req,'tt_refresh'),a=read(req,'tt_access');if(r&&a){const m=await metadata();await request(m.revocation_endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({token:a.token,token_type_hint:'access_token',client_id:r.client})})}cookies(res,cookie('tt_access',null,0),cookie('tt_refresh',null,0));return json(res,200,{ok:true})}
  if(b.action==='tools'){const t=await access(req,res);const d=await rpc(t,'tools/list',{});return json(res,200,{tools:(d.tools||[]).filter(x=>allowed.includes(x.name))})}
+ if(b.action==='like'){
+  const id=v=>typeof v==='string'&&/^\d{5,30}$/.test(v);
+  if(b.confirmed!==true||!id(b.videoId)||!id(b.commentId))return json(res,400,{error:'Confirme a curtida e informe os IDs.'});
+  const t=await access(req,res),name='account_user_comment_like_update',tool=(await rpc(t,'tools/list',{})).tools?.find(x=>x.name===name);
+  if(!tool)return json(res,403,{error:'Permissão de curtida indisponível. Autorize o gerenciamento de comentários.'});
+  const schema=tool.inputSchema||{},p=schema.properties||{},required=schema.required||[],args={};
+  const fields=Object.keys(p).filter(k=>/^[a-z_]{1,60}$/i.test(k)).join(', ');
+  const fail=msg=>json(res,422,{error:msg+' Campos MCP: '+fields+'. Nada enviado.'});
+  if(!Object.hasOwn(p,'comment_id')||(p.comment_id.type&&p.comment_id.type!=='string'))return fail('ID de comentário não reconhecido.');
+  args.comment_id=b.commentId;
+  // Unlike the reply operation, a like need not accept a video identifier.
+  for(const k of ['video_id','item_id'])if(required.includes(k)){if(!p[k]||(p[k].type&&p[k].type!=='string'))return fail('ID de vídeo incompatível.');args[k]=b.videoId;}
+  let flag=false;
+  for(const k of ['action','operation','like_action','like','liked','is_like','is_liked','like_status']){
+    const f=p[k];if(!f)continue;
+    const val=Array.isArray(f.enum)?f.enum.find(v=>typeof v==='string'&&v.toUpperCase()==='LIKE'):undefined;
+    if(val!==undefined){args[k]=val;flag=true;break}
+    if(k==='action'&&f.type==='string'&&!f.enum){args[k]='LIKE';flag=true;break}
+    if(f.type==='boolean'&&['like','liked','is_like','is_liked'].includes(k)){args[k]=true;flag=true;break}
+  }
+  if(!flag)return fail('Ação LIKE não reconhecida no esquema.');
+  for(const k of required)if(!Object.hasOwn(args,k))return fail('Parâmetro obrigatório de curtida não previsto: '+String(k).replace(/[^a-z_]/gi,'').slice(0,60));
+  try{const result=await rpc(t,'tools/call',{name,arguments:args});const v=unpack(result);if(v?.code!==0)return json(res,502,{error:'Curtida não confirmada. Sincronize novamente.',uncertain:true});return json(res,200,{liked:true})}catch(e){const detail=String(e.message||'').match(/TikTok retornou código (\d+)|TikTok HTTP (\d+)|RPC (-?\d+)/)?.[0]||'retorno não confirmado';return json(res,502,{error:'Curtida sem confirmação ('+detail+'). Sincronize novamente.',uncertain:true})}
+
+ }
+
  if(b.action==='reply'){
  const id=v=>typeof v==='string'&&/^\d{5,30}$/.test(v);
  const text=typeof b.text==='string'?b.text.trim():'';
