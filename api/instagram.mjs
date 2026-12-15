@@ -1,4 +1,8 @@
 import {createHash,timingSafeEqual} from 'node:crypto';
+
+// Best-effort per-instance request budget; not a distributed rate limiter.
+let budgetStart=0,budgetCount=0;
+function budgetAllowed(){const now=Date.now();if(now-budgetStart>=60000){budgetStart=now;budgetCount=0}return ++budgetCount<=180;}
 const hash=s=>createHash('sha256').update(s).digest();
 const id=s=>typeof s==='string'&&/^\d{5,30}$/.test(s);
 const json=(res,n,v)=>{res.setHeader('Cache-Control','no-store');return res.status(n).json(v)};
@@ -9,6 +13,7 @@ export default async function handler(req,res){
  if(secret.length<32)return json(res,503,{error:'Senha do painel não configurada.'});
  const auth=String(req.headers.authorization||'').replace(/^Bearer /,'');
  if(!timingSafeEqual(hash(auth),hash(secret)))return json(res,401,{error:'Acesso não autorizado'});
+ if(!budgetAllowed()){res.setHeader('Retry-After','60');return json(res,429,{error:'Limite temporário de requisições. Tente novamente em um minuto.'})}
  const token=process.env.INSTAGRAM_ACCESS_TOKEN||'',user=process.env.INSTAGRAM_USER_ID||'',version=process.env.INSTAGRAM_GRAPH_VERSION||'v27.0';
  if(!token||!id(user)||!/^v\d{1,2}\.\d$/.test(version))return json(res,503,{error:'Confira INSTAGRAM_ACCESS_TOKEN, INSTAGRAM_USER_ID e a versão Graph.'});
  const graph=async(path,params={},method='GET')=>{
