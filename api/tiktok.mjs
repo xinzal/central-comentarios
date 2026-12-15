@@ -2,7 +2,7 @@ import { randomBytes, createHash, createCipheriv, createDecipheriv, timingSafeEq
 const BASE='https://business-api.tiktok.com/open_mcp/tt-ads-mcp-organic-social';
 const ORIGIN='https://central-comentarios-chi.vercel.app';
 const CALLBACK=ORIGIN+'/api/tiktok';
-const SCOPES='user.info.basic user.info.username video.list comment.list comment.list.manage';
+const SCOPES='user.info.basic user.info.username user.info.stats user.insights video.list video.insights comment.list comment.list.manage';
 const allowed=['account_user_get','account_user_post_list_get','account_user_comment_list_get','account_user_comment_reply_list_get'];
 const hash=s=>createHash('sha256').update(s).digest();
 const secret=()=>process.env.PANEL_ACCESS_SECRET||'';
