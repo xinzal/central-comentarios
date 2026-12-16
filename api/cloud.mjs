@@ -25,7 +25,7 @@ export default async function handler(req,res){
   if(b.action==='status'){
    const settings=await db('falai_settings',{select:'key,value',key:'in.(autosync_enabled,sync_interval_minutes)'});
    const last=await db('falai_metrics',{select:'collected_at',order:'collected_at.desc',limit:1});
-   return reply(res,200,{connected:true,last:last?.[0]?.collected_at||null,settings});
+   const logs=await db('falai_sync_logs',{select:'platform,status,started_at,finished_at,metrics_saved,error_message',order:'started_at.desc',limit:12});return reply(res,200,{connected:true,last:last?.[0]?.collected_at||null,settings,logs});
   }
   if(b.action==='push'){
    if(!Array.isArray(b.posts)||!Array.isArray(b.metrics)||b.posts.length>100||b.metrics.length>100)return reply(res,400,{error:'Lote inválido'});
@@ -37,7 +37,7 @@ export default async function handler(req,res){
   }
   if(b.action==='pull'){
    const offset=b.offset??0;if(!Number.isSafeInteger(offset)||offset<0||offset>500000)return reply(res,400,{error:'Página inválida'});
-   const cutoff=new Date(Date.now()-190*86400000).toISOString();
+   const cutoff=b.recent===true?new Date(Date.now()-2*86400000).toISOString():new Date(Date.now()-190*86400000).toISOString();
    const rows=await db('falai_metrics',{select:'platform,post_id,collected_at,views,likes,comments,shares,saves,reach,verified_fields',collected_at:'gte.'+cutoff,order:'collected_at.asc,platform.asc,post_id.asc',limit:500,offset});
    const posts=offset===0?await db('falai_posts',{select:'platform,post_id,caption,thumbnail_url,post_url,published_at',limit:1000}):[];
    return reply(res,200,{rows,posts,next:rows.length===500?offset+500:null});
