@@ -46,3 +46,9 @@ Sintaxe dos scripts e endpoints verificada via Node. Teste Chromium com armazena
 - Coleta automática opcional de 5, 15, 30 ou 60 minutos, com preferência independente das outras seções. Só funciona com a seção Hoje aberta e visível, sessão autorizada e sem operações concorrentes. Não há agendamento remoto ou coleta com o site fechado. A API pode atualizar os números com atraso e impor limites; não é transmissão em tempo real.
 - Histórico local por campo (até 300 observações por métrica/post, retenção de até sete dias com limpeza em novas coletas), incluído no backup. A tela Hoje exibe apenas o dia atual.
 - Validação: sintaxe JS e endpoints via Node; testes da lógica de armazenamento, gráfico, ritmo, zero e ausência com dados sintéticos. Navegação em Chromium bloqueada pelo ambiente; deploy e APIs autenticadas ainda precisam ser validados pelo proprietário. Nenhum dado fictício foi incluído no pacote.
+
+## Studio 13 — etapa 1: Cloud
+- Use as variáveis SUPABASE_URL e SUPABASE_SECRET_KEY somente no servidor Vercel, além da existente PANEL_ACCESS_SECRET. Requer as seis tabelas SQL criadas no Supabase.
+- No Analytics: Testar conexão, Enviar histórico local e Restaurar da nuvem. Novas coletas verificadas entram numa fila local e são enviadas automaticamente quando o painel está aberto e autenticado. O envio não cria métricas artificiais.
+- Nesta etapa somente o histórico verificado de publicações é integrado; comentários, seguidores e coletas com navegador fechado não foram migrados. O cron e a autorização persistente das redes serão configurados separadamente.
+- Antes da atualização exporte o backup local. Não limpe os dados do navegador.
