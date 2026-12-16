@@ -1,4 +1,4 @@
-# FALAI Studio 9.0
+# FALAI Studio 12.0
 
 ## Atualização (GitHub / Vercel)
 1. Antes de atualizar, exporte os dados locais se possível.
@@ -38,3 +38,11 @@ Sintaxe dos scripts e endpoints verificada via Node. Teste Chromium com armazena
 
 ## Studio 11 — atualização pontual
 Ícones SVG próprios em todos os grupos e itens de navegação. Zero explícito e ausência (—) são distintos; CSV mantém vazio para métricas ausentes. Comparação usa coletas verificadas por campo, nas três datas de referência, com a mesma amostra e igual número de dias encerrados. Hoje é excluído. Coletas antigas são preservadas, mas não usadas no cálculo novo por não registrarem a origem temporal de cada métrica. A variação é líquida observada entre coletas, não um relatório oficial de eventos por dia. Novos posts sem baseline são excluídos. O histórico verificado é incluído no backup.
+
+## Studio 12 — desempenho de hoje
+- Acesse Desempenho → Hoje (ou o atalho no Dashboard). Escolha o vídeo e a métrica. O filtro global de rede continua funcionando; o intervalo histórico não se aplica a esta seção.
+- A seção registra observações reais por métrica e horário de Brasília, diferencia zero de indisponibilidade, apresenta gráficos, crescimento desde a primeira coleta, ritmo da última janela e tabela dos horários. Uma observação verificada anterior à atualização, do próprio dia, pode servir como referência inicial; não se inventa o histórico que não foi registrado.
+- Clique em Atualizar hoje para buscar as publicações de hoje dentro do limite de listagem configurado. No Instagram, solicita insights apenas dos posts de hoje; no TikTok, usa a listagem existente e registra somente posts do dia. A comparação de períodos encerrados permanece intacta.
+- Coleta automática opcional de 5, 15, 30 ou 60 minutos, com preferência independente das outras seções. Só funciona com a seção Hoje aberta e visível, sessão autorizada e sem operações concorrentes. Não há agendamento remoto ou coleta com o site fechado. A API pode atualizar os números com atraso e impor limites; não é transmissão em tempo real.
+- Histórico local por campo (até 300 observações por métrica/post, retenção de até sete dias com limpeza em novas coletas), incluído no backup. A tela Hoje exibe apenas o dia atual.
+- Validação: sintaxe JS e endpoints via Node; testes da lógica de armazenamento, gráfico, ritmo, zero e ausência com dados sintéticos. Navegação em Chromium bloqueada pelo ambiente; deploy e APIs autenticadas ainda precisam ser validados pelo proprietário. Nenhum dado fictício foi incluído no pacote.
