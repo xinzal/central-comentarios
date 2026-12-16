@@ -35,3 +35,6 @@ Sintaxe dos scripts e endpoints verificada via Node. Teste Chromium com armazena
 - Tooltips por mouse e teclado, com definições de indicadores e controles. A biblioteca exporta todos os resultados da busca e ordenação atuais, inclusive os que estão além da paginação visual.
 - Mantém as chaves de armazenamento e as integrações da v9. Não requer banco de dados adicional. Para atualizar, substituir todos os arquivos do pacote no repositório, incluindo `assets/ux.js`.
 - Validação local: navegação das 12 seções com dados fictícios, cenário de uma e múltiplas datas de coleta, taxa de conclusão, tooltip e estados visuais simulados de sincronização. Acesso às APIs reais não testado; confirme após deploy.
+
+## Studio 11 — atualização pontual
+Ícones SVG próprios em todos os grupos e itens de navegação. Zero explícito e ausência (—) são distintos; CSV mantém vazio para métricas ausentes. Comparação usa coletas verificadas por campo, nas três datas de referência, com a mesma amostra e igual número de dias encerrados. Hoje é excluído. Coletas antigas são preservadas, mas não usadas no cálculo novo por não registrarem a origem temporal de cada métrica. A variação é líquida observada entre coletas, não um relatório oficial de eventos por dia. Novos posts sem baseline são excluídos. O histórico verificado é incluído no backup.
