@@ -1,20 +1,27 @@
-# Central de Comentários · Studio v2.0
+# FALAI Analytics Studio v8
 
-## Sem instalar nada — GitHub Pages
-1. Abra https://github.com/new e crie um repositório público para a versão estática (nenhum comentário ou segredo será incluído no repositório).
-2. No GitHub, use Add file > Create new file. Nomeie `index.html`, cole o conteúdo correspondente e faça Commit changes.
-3. Abra Settings > Pages > Deploy from a branch > main / (root) > Save. Acesse a URL mostrada pelo GitHub.
-4. Em Configurações, carregue exemplos fictícios. Importe comentários manualmente. Rascunhos de modelos locais, categorias, prioridade, tema e gráficos funcionam sem API.
+Central de analytics para TikTok e Instagram, com a central de comentários, Planner, Compare, favoritos, histórico e configurações da versão anterior preservados.
 
-## Integrações online — GitHub + Vercel (opcional)
-1. Para integração real, prefira repositório privado no GitHub e Vercel para hospedar a interface e o servidor no mesmo domínio. Crie `index.html` e `api/central.mjs` usando o editor web do GitHub. Não coloque chaves no código.
-2. Acesse https://vercel.com/new, conecte GitHub, importe o repositório e selecione Other (sem build customizado).
-3. Em Project Settings > Environment Variables adicione PANEL_ACCESS_SECRET (senha aleatória forte com pelo menos 32 caracteres). Para IA, GEMINI_API_KEY e opcional GEMINI_MODEL (padrão gemini-2.5-flash). Para TikTok, TIKTOK_TOKEN e TIKTOK_BUSINESS_ID (credenciais e aprovação da Organic API). Não compartilhe esses valores.
-4. Faça Deploy/Redeploy. Abra a URL da Vercel, não a do Pages, para usar APIs. Em Configurações, digite a senha do painel e clique em Conectar APIs. O acesso fica na sessão do navegador; desconecte em dispositivo compartilhado.
-5. Para importar um vídeo próprio, forneça ID/link completo. A função consulta páginas da Organic API; a integração depende das permissões e precisa ser validada com uma conta real. O status configurado não significa autenticado no TikTok.
+## Atualizar o projeto existente (GitHub + Vercel)
+1. Extraia este ZIP. Envie `index.html`, `README.md`, a pasta `assets/` e a pasta `api/` para a raiz do repositório existente. Substitua os arquivos homônimos; não coloque tudo dentro de outra pasta.
+2. Faça commit na branch que a Vercel utiliza. Confira o deploy em Deployments e abra a URL habitual do painel.
+3. Não altere as variáveis de ambiente já cadastradas. Os três endpoints originais foram mantidos. A nova interface não requer outras chaves ou dependências.
+4. Entre com a senha do painel, valide TikTok e Instagram nas configurações, escolha uma rede (ou todas) e clique em Atualizar métricas.
 
-## Limites e privacidade
-- Não publica respostas automaticamente. Confirme manualmente no TikTok antes de marcar como respondido. Comentários importados da API exigem conferência de respostas anteriores.
-- Dados armazenados no localStorage do navegador e não sincronizados entre dispositivos; exporte backup quando necessário. Não use em navegador compartilhado sem remover os dados. Modo Pages não é um sistema privado com login, apenas uma interface pública com dados locais.
-- A API usa segredo de acesso no servidor e não recebe nome de usuário nas solicitações de IA. O segredo da API não é incluído no HTML. Não há autenticação individual, banco de dados remoto, agendamento ou monitoramento 24 horas. Para exposição pública prolongada, configure proteção adicional/rate limiting no provedor.
-- Classificação local por palavras-chave, editável; modelos locais não são IA. Rascunhos de IA requerem revisão e não devem inventar fatos. Custos e cotas de API e hospedagem dependem dos planos.
+## Novidades
+- Página inicial com filtros de rede e data de publicação, indicadores e rankings.
+- Biblioteca de posts com busca, ordenação, paginação local, métricas e exportação CSV.
+- Histórico observado de seguidores e métricas, com variação por posts comparáveis.
+- Análise de comentários importados, classificação local, palavras recorrentes, mediana até resposta e mapa de calor por horário de postagem.
+- Relatórios com cobertura de métricas, exportação CSV e impressão/salvamento em PDF via navegador.
+- Tema de cores existente, layout responsivo e preferências anteriores preservadas.
+
+## Dados e limites
+- O histórico e os comentários permanecem no armazenamento local do navegador. A migração não muda as chaves de armazenamento; ao manter o mesmo domínio e navegador, os dados existentes continuam disponíveis. Recomenda-se exportar backup antes de atualizar.
+- O filtro de data seleciona publicações pela data em que foram postadas; as métricas atuais são acumuladas. O histórico por data mostra coletas observadas, não números diários oficiais. Não há banco de dados remoto nem coleta 24h com o navegador fechado.
+- Alcance somado entre posts não equivale a audiência única. Métricas indisponíveis aparecem como —, e as contagens têm indicação de cobertura. A disponibilidade depende das permissões, do tipo de mídia e da API.
+- Não foram adicionadas demografia, retenção em curva, origem de tráfego, ganhos ou conversões sem dados oficiais. As integrações reais precisam ser verificadas com as credenciais e contas do proprietário.
+- Segurança: mantenha `PANEL_ACCESS_SECRET` (mínimo 32 caracteres), tokens e demais credenciais nas variáveis de ambiente da Vercel, nunca no GitHub. Use repositório privado e controle de acesso adequado. O painel não é um sistema multiusuário.
+
+## Verificação
+Sintaxe dos scripts e endpoints verificada com Node. Navegação, filtros de rede/período, pesquisa, ranking e alternância para a caixa de entrada testados em Chromium com HTML/CSS/JS incorporados e armazenamento simulado. Não houve teste de rede real ou deploy. Dados simulados foram usados apenas para teste e não estão no pacote.
