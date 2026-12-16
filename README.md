@@ -26,3 +26,12 @@
 
 ## Verificação
 Sintaxe dos scripts e endpoints verificada via Node. Teste Chromium com armazenamento simulado: todas as 12 seções, ranking Viral, cadastro Radar, metas, tags, layouts, filtro de rede e alternância para caixa de entrada. Sem erro de JavaScript observado. Não houve teste autenticado das APIs reais. Dados fictícios usados para teste não integram o pacote.
+
+## Studio 10.0 — Experiência de análise
+
+- Gráficos de histórico mostram a primeira observação em vez de uma área vazia; tendências exigem coletas em dias diferentes. O gráfico de publicações por data agrega as visualizações acumuladas dos posts publicados em cada dia, não as visualizações recebidas naquele dia. Não extrapola valores históricos.
+- Métricas de conclusão são exibidas/exportadas em porcentagem quando o retorno é uma fração entre 0 e 1. Novas consultas usam `full_video_watched_rate`; valores legados podem ter sido coletados pelo alias anterior e devem ser atualizados para confirmação.
+- Feedback separado de comentários e métricas por rede: andamento, sucesso, parcial, falha, interrupção ou rede não autorizada. Os resultados são da sessão atual; a animação de importação cessa ao finalizar.
+- Tooltips por mouse e teclado, com definições de indicadores e controles. A biblioteca exporta todos os resultados da busca e ordenação atuais, inclusive os que estão além da paginação visual.
+- Mantém as chaves de armazenamento e as integrações da v9. Não requer banco de dados adicional. Para atualizar, substituir todos os arquivos do pacote no repositório, incluindo `assets/ux.js`.
+- Validação local: navegação das 12 seções com dados fictícios, cenário de uma e múltiplas datas de coleta, taxa de conclusão, tooltip e estados visuais simulados de sincronização. Acesso às APIs reais não testado; confirme após deploy.
