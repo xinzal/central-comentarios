@@ -82,3 +82,22 @@ body.f14-present .layout{display:block!important}body.f14-present .layout>aside{
   }
   .fa-shell .fa-head .f14-header-actions button { color: #f1f5f9; }
 }
+
+/* 14.0.4: complete Analytics export; isolated modal, all themes. */
+.fa-shell .fa-head #faExportAIHead{color:#f8fafc;border:1px solid #a2a9bb;background:#343c4e;border-radius:9px;padding:8px 12px;font-weight:700;white-space:nowrap}
+.fa-shell .fa-head #faExportAIHead:hover{background:#48536b}
+#faiExportDialog{box-sizing:border-box;width:min(540px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:24px;color:var(--ink,#202332);background:var(--paper,var(--white,#fff));border:1px solid var(--line,#d6d3cc);border-radius:16px;box-shadow:0 22px 80px #0005}
+#faiExportDialog::backdrop{background:rgba(14,17,27,.66)}
+#faiExportDialog .fai-export-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+#faiExportDialog h2{margin:0;font-size:25px;line-height:1.15;letter-spacing:-.035em;color:inherit}
+#faiExportDialog p{margin:12px 0;line-height:1.5;color:inherit}
+#faiExportDialog .fai-export-top p,#faiExportDialog .fai-export-note{font-size:12px;color:var(--muted,#686e7a)}
+#faiExportDialog label{display:block;font-weight:700;color:inherit;margin:16px 0 6px}
+#faiExportDialog select{display:block;width:100%;padding:10px;color:inherit;background:var(--paper,var(--white,#fff));border:1px solid var(--line,#d6d3cc)}
+#faiExportDialog .fai-export-status{padding:12px;background:var(--soft,#f2f0ed);border-radius:8px;overflow-wrap:anywhere}
+#faiExportDialog .fai-export-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#faiExportDialog button:not(.primary){color:inherit;background:var(--paper,var(--white,#fff));border:1px solid var(--line,#d6d3cc)}
+#faiExportDialog button.primary{color:#fff;background:var(--red,#a50035);border:1px solid transparent}
+#faiExportDialog button{padding:10px 12px;border-radius:7px;cursor:pointer}
+#faiExportDialog button:disabled{opacity:.55;cursor:wait}
+#faiExportDialog [hidden]{display:none!important}

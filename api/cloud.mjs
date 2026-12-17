@@ -39,6 +39,29 @@ export default async function handler(req,res){
    if(metrics.length)await db('falai_metrics',{on_conflict:'platform,post_id,collected_at'},{method:'POST',prefer:'resolution=ignore-duplicates,return=minimal',body:metrics});
    return reply(res,200,{ok:true,processed:metrics.length});
   }
+  if(b.action==='exportAnalytics'){
+   // Export is read-only, isolated from the dashboard's recent/date filters.
+   // Only explicitly permitted analytics tables/columns are available.
+   const datasets={
+    posts:{table:'falai_posts',select:'platform,post_id,account_id,caption,post_url,published_at,media_type',fallback:'platform,post_id,caption,post_url,published_at',order:'platform.asc,post_id.asc'},
+    metrics:{table:'falai_metrics',select:'platform,post_id,collected_at,views,likes,comments,shares,saves,reach,source,verified_fields',order:'collected_at.asc,platform.asc,post_id.asc',observations:true},
+    accounts:{table:'falai_accounts',select:'platform,account_id,username,display_name',order:'platform.asc,account_id.asc'},
+    accountMetrics:{table:'falai_account_metrics',select:'platform,account_id,collected_at,followers,following,total_posts,total_likes',fallback:'platform,account_id,collected_at,followers',order:'collected_at.asc,platform.asc,account_id.asc',observations:true}
+   };
+   const d=Object.hasOwn(datasets,b.dataset)?datasets[b.dataset]:null,offset=b.offset??0;
+   if(!d||!Number.isSafeInteger(offset)||offset<0||offset>2147483000||!date(b.cutoff))return reply(res,400,{error:'Consulta de exportação inválida.'});
+   const params={select:d.select,order:d.order,limit:250,offset,...(d.observations?{collected_at:'lte.'+new Date(b.cutoff).toISOString()}:{})};
+   let rows,warning=null;
+   try{rows=await db(d.table,params);}catch(e){
+    if(!d.fallback||!String(e.message).includes('Supabase HTTP 400'))throw e;
+    rows=await db(d.table,{...params,select:d.fallback});
+    warning='Algumas colunas opcionais não estão disponíveis na tabela atual.';
+   }
+   if(!Array.isArray(rows))throw Error('Formato de exportação inválido na nuvem.');
+   // Advance by actual rows, including when PostgREST applies a lower page size.
+   // An empty page is the only end marker; there is no retention-window filter.
+   return reply(res,200,{dataset:b.dataset,rows,next:rows.length?offset+rows.length:null,warning});
+  }
   if(b.action==='samples'){
    // Read-only exact time window, existing tables. Maximum 2 days and 500 rows per request.
    const offset=b.offset??0,from=typeof b.from==='string'?Date.parse(b.from):NaN,to=typeof b.to==='string'?Date.parse(b.to):NaN;
