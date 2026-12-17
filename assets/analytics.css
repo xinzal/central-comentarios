@@ -51,3 +51,34 @@ body.f14-present .layout{display:block!important}body.f14-present .layout>aside{
 @media(max-width:700px){.fa-shell .fa-head{padding:20px;min-height:auto}.fa-shell .fa-head-side{justify-items:start;text-align:left}.f14-header-actions{justify-content:flex-start}.f14-welcome{padding:17px}.f14-welcome-top{align-items:start}.f14-stat{padding:11px;min-height:108px}.f14-stat strong{font-size:25px}.f14-substats{grid-template-columns:1fr;gap:10px}.f14-substats>div{border-right:0;border-bottom:1px solid var(--fa-edge);padding:0 0 9px}.f14-substats>div:last-child{border-bottom:0;padding-bottom:0}.f14-daily-layout .f14-substats{grid-template-columns:repeat(2,minmax(0,1fr))}.f14-daily-layout .f14-substats>div{border-bottom:0}.f14-compare-pickers{grid-template-columns:1fr}.f14-quick button{padding:10px;gap:7px}.f14-action-ico{width:29px;height:29px;font-size:14px}.f14-quick button>span:last-child{display:none}.f14-momentum-banner{flex-wrap:wrap}.f14-prompts{grid-template-columns:1fr}.f14-chat-scroll{max-height:340px}.f14-copilot{padding:14px}.f14-compose{align-items:stretch;flex-direction:column}.f14-compose button{align-self:stretch}.f14-bubble{max-width:95%}.f14-day{min-height:48px!important}.f14-chart-header{flex-wrap:wrap}}
 
 .f14-reference{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding:11px 0 0;border-top:1px solid var(--f14-line)}.f14-reference b{display:block;font-size:12px}.f14-reference small{display:block;color:var(--muted);font-size:10px;line-height:1.45;margin-top:3px}.f14-reference button{flex:none;font-size:10px;padding:7px 9px}.f14-day-mode{margin-bottom:12px}.f14-day-mode button{font-size:10px}
+
+
+/* Studio 14.0.1 — contraste do cabeçalho escuro, independente do tema. */
+@media screen {
+  .fa-shell .fa-head { color: #f8fafc; }
+  .fa-shell .fa-head h2 { color: #f8fafc; }
+  .fa-shell .fa-head p,
+  .fa-shell .fa-head small,
+  .fa-shell .fa-head #faSyncStatus { color: #d8e0ed; }
+  .fa-shell .fa-head .fa-status {
+    color: #e6edf7;
+    background: #ffffff0d;
+    border-color: #ffffff45;
+  }
+  .fa-shell .fa-head #faAutoBadge[data-tone="ok"] {
+    color: #bbf7d0;
+    border-color: #80d7a0;
+    background: #39b86f12;
+  }
+  .fa-shell .fa-head #faAutoBadge[data-tone="warn"] {
+    color: #ffe0a1;
+    border-color: #e9b867;
+    background: #e9b86712;
+  }
+  .fa-shell .fa-head #faAutoBadge[data-tone="neutral"] {
+    color: #e6edf7;
+    border-color: #ffffff45;
+    background: #ffffff0d;
+  }
+  .fa-shell .fa-head .f14-header-actions button { color: #f1f5f9; }
+}
