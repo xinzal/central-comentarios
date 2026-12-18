@@ -120,3 +120,13 @@ Sintaxe dos scripts e endpoints verificada via Node. Teste Chromium com armazena
 
 ### Verificação da versão 13.3
 - Node: testes automatizados com dados fictícios cobrindo a virada de meia-noite, recortes de publicação, mesclagem local/nuvem verificada, deduplicação, data/hora dos pontos, emissão e renovação do cookie, logout, cookie adulterado e expirado, rotação do segredo, bloqueio de origens externas e o mesmo acesso nos endpoints de TikTok, Instagram e nuvem. Sintaxe dos scripts/endpoints verificada. Não foi feito deploy nem testada a sessão real em navegador/API de produção.
+
+## Atualização do assistente de comentários
+
+- O assistente recebe a legenda e a data da publicação em campos separados, junto ao contexto manual, tom e rascunho anterior.
+- Não há pesquisa online na geração de respostas. O Gemini usa a legenda, os dados fornecidos pelo autor e seu conhecimento geral, sem simular buscas nem inventar fontes. Confirme informações factuais antes de publicar.
+- Os controles Sério e Detalhar também podem gerar diretamente um rascunho; o texto não é mais cortado em 300 caracteres. O editor permite textos longos e a publicação admite até 1200 caracteres no painel e servidor. O limite mais restritivo anunciado pelo esquema do TikTok permanece respeitado; o Instagram pode impor limites adicionais na API.
+- Usa a chave `GEMINI_API_KEY` existente. Opcionalmente, defina `GEMINI_REPLY_MODEL` para selecionar um modelo diferente para respostas, sem mudar o modelo das funções de Analytics.
+- As respostas continuam sujeitas a revisão e confirmação humana. Nenhum comentário é publicado automaticamente por essa atualização.
+
+Validação local: `node --test tests/reply-assistant.test.mjs` (requisições simuladas, sem gastar cota ou tocar nas contas reais).

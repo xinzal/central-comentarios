@@ -43,7 +43,7 @@ export default async function handler(req,res){
    }
    case 'reply': {
     if(b.confirmed!==true||!id(b.commentId))throw fault('Envio não autorizado ou ID inválido.');
-    const message=typeof b.text==='string'?b.text.trim():'';if(!message||Array.from(message).length>150)throw fault('Escreva de 1 a 150 caracteres.');
+    const message=typeof b.text==='string'?b.text.trim():'';if(!message||Array.from(message).length>1200)throw fault('Escreva de 1 a 1200 caracteres.');
     const d=await graph(b.commentId+'/replies',{message},'POST');if(!id(d.id))throw fault('Meta não confirmou o ID da resposta.',502,true);return json(res,200,{published:true,replyId:String(d.id)});
    }
    default:throw fault('Operação desconhecida.');

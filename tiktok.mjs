@@ -76,7 +76,7 @@ try{if(req.method==='GET'){
  if(b.action==='reply'){
  const id=v=>typeof v==='string'&&/^\d{5,30}$/.test(v);
  const text=typeof b.text==='string'?b.text.trim():'';
- if(b.confirmed!==true||!id(b.videoId)||!id(b.commentId)||!text||Array.from(text).length>150||/^\[IGNORAR\]$/i.test(text))return json(res,400,{error:'Confirme a resposta e informe IDs válidos e texto de até 150 caracteres.'});
+ if(b.confirmed!==true||!id(b.videoId)||!id(b.commentId)||!text||Array.from(text).length>1200||/^\[IGNORAR\]$/i.test(text))return json(res,400,{error:'Confirme a resposta e informe IDs válidos e texto de até 1200 caracteres.'});
  const t=await access(req,res),name='account_user_comment_reply_create';
  const tool=(await rpc(t,'tools/list',{})).tools?.find(x=>x.name===name);
  if(!tool)return json(res,403,{error:'Permissão de resposta indisponível. Autorize novamente o TikTok com gerenciamento de comentários.'});
